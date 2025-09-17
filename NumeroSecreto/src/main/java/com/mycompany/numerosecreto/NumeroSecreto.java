@@ -20,13 +20,12 @@ public class NumeroSecreto {
         
         try {
         
-        int numeroSecreto = random.nextInt(10) + 1; // Gera número entre 1 e 10
+        int numeroSecreto = random.nextInt(1, 10);
         int tentativas = 0;
         int palpite;
-        boolean acertou = false;
         
-        System.out.println("Adivinhe o número secreto!");
-        System.out.println("Adivinhe o número entre 1 e 10!");
+        System.out.println("Jogo de adivinhar um número!");
+        System.out.println("Adivinhe o número sdecreto que está entre 1 e 10!");
         
         // Usando do e while para fazer um loop
         do {
@@ -34,19 +33,19 @@ public class NumeroSecreto {
             palpite = scanner.nextInt();
             tentativas++; // substitui o tentativas = tentativas + 1, por preferência mesmo
             
-            // Usando if para verificar o palpite
+            // Usando if else para verificar o palpite
             if (palpite < 1 || palpite > 10) {
                 System.out.println("Por favor, digite um número entre 1 e 10.");
             } else if (palpite < numeroSecreto) {
-                System.out.println("Muito baixo! Tente novamente.");
+                    System.out.println("Número muito baixo! Tente novamente.");
             } else if (palpite > numeroSecreto) {
-                System.out.println("Muito alto! Tente novamente.");
+                System.out.println("Número muito alto! Tente novamente.");
             } else {
-                acertou = true;
+             System.out.println("Parabéns você conseguiu!");    
             }
-        } while (!acertou); // Continua até o usuário acertar
+        } while (palpite != numeroSecreto); // 
         
-        // Usando switch-case para mensagens diferentes dependendo das tentativas
+        // Usando switchcase para mensagens diferentes dependendo da quantidade de tentativas
         switch (tentativas) {
             case 1:
                 System.out.println("\nParabéns! Você acertou de primeira!");
@@ -75,4 +74,5 @@ public class NumeroSecreto {
         scanner.close();
         }
     }
+}
 }
