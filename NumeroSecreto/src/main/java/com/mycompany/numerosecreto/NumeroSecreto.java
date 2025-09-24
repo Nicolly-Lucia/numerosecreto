@@ -20,7 +20,7 @@ public class NumeroSecreto {
         
         try {
         
-        int numeroSecreto = random.nextInt(1, 10);
+        int numeroSecreto = random.nextInt(1, 11);
         int tentativas = 0;
         int palpite;
         
